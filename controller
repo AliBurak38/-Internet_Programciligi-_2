@@ -1,0 +1,47 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Desktop.Models;
+using System.Security.Cryptography.X509Certificates;
+
+namespace Desktop.Controllers;
+
+public class KursController : Controller
+{
+    private readonly ILogger<KursController> _logger;
+
+    public KursController(ILogger<KursController> logger)
+    {
+        _logger = logger;
+    }
+
+    public IActionResult Index()
+    {
+      var kurs = new Kurs();
+      kurs.ID=1;
+      kurs.Description="Açıklama";
+      kurs.Title="Asp.net kursu";
+     
+  
+      return View(kurs);
+      
+    
+    }
+        public IActionResult List()
+    {
+      var kurs = new List<Kurs>
+      {
+        new Kurs(){ID=1,Title="Asp.net Kursu",Description="Çok güzel kurs"},
+        new Kurs(){ID=2,Title="Php Kursu",Description="Gayet iyi kurs"},
+        new Kurs(){ID=3,Title="Frontend Kursu",Description="İyi kurs"}
+
+
+
+      };
+  
+      return View(kurs);
+      
+    
+    }
+
+   
+}
